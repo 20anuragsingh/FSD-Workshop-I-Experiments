@@ -1,11 +1,19 @@
-# Experiment 8: MongoDB CRUD Operations Using `mongosh`
+# Experiment 08: MongoDB CRUD Operations Using `mongosh`
 
-## Interactive `mongosh` Commands
+## Aim
+On `studentDB.students`, insert five student records, find students older than 20, update a student's age using `$set`, and delete one student.
 
+## Steps to Run
+
+### Option 1: Run Script
+```bash
+mongosh < crud.js
+```
+
+### Option 2: Interactive `mongosh` Commands
 ```javascript
 use studentDB
 
-// Insert 5 documents
 db.students.insertMany([
   { rollNo: "CSE101", name: "Aarav", age: 19, branch: "CSE" },
   { rollNo: "CSE102", name: "Diya", age: 21, branch: "CSE" },
@@ -14,27 +22,11 @@ db.students.insertMany([
   { rollNo: "CSE105", name: "Rohan", age: 23, branch: "IT" }
 ])
 
-// Find all
-db.students.find()
-
-// Find students older than 20
 db.students.find({ age: { $gt: 20 } })
-
-// Update a student's age using $set
-db.students.findOne({ rollNo: "CSE102" })
 db.students.updateOne({ rollNo: "CSE102" }, { $set: { age: 22 } })
-db.students.findOne({ rollNo: "CSE102" })
-
-// Delete one student
-db.students.findOne({ rollNo: "CSE104" })
 db.students.deleteOne({ rollNo: "CSE104" })
-
-// Verify remaining records
 db.students.find()
 ```
 
-## Run via Script
-
-```bash
-mongosh < crud.js
-```
+## Result
+Five documents are inserted, students older than 20 are retrieved, `CSE102` age is updated to `22`, `CSE104` is deleted, and four documents remain. Save the screenshot as `output/Experiment-08.png`.
